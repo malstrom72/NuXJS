@@ -76,8 +76,16 @@ var $isNaN = support.isNaN, $isFinite = support.isFinite, $floor = support.floor
 		, WHITE_SPACES = "\t\n\v\f\r \xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u200b\u2028\u2029\u202f\u3000"; // 7.2 WhiteSpace and 7.3 LineTerminator, <USP> being Zs of Unicode 3.0.0
 // end generated: white space
 
+// An object literal inherits Object.prototype, so a script's properties there would answer lookups, join for-in and,
+// read-only, block writes: a table looked up by data is copied into an object with no prototype.
+function tableFrom(literal) {
+	var t = support.createTable(), k;
+	for (k in literal) if (support.hasOwnProperty(literal, k)) t[k] = literal[k];
+	return t
+}
+
 var PARSE_INT_CHARS = (function() {
-	var pic = { }, ws = WHITE_SPACES;
+	var pic = support.createTable(), ws = WHITE_SPACES;
 	for (var i = ws.length - 1; i >= 0; --i) {
 		pic[ws[i]] = null;
 	}
@@ -405,19 +413,19 @@ var lowerToUpper, upperToLower; // "upperToLower" is used from within regexps, s
 function createCaseTables() {
 	// In the future constant tables might be (nearly) free to setup, but as of 20160423 this is quite "expensive".
 // generated: case tables (tools/work/generateUnicodeTables.js), do not edit by hand
-	lowerToUpper = {
+	lowerToUpper = tableFrom({
 		"\xb5":"\u039c","\xdf":"SS",
 		"\u0131":"I","\u0149":"\u02bcN","\u017f":"S","\u01c5":"\u01c4","\u01c8":"\u01c7","\u01cb":"\u01ca","\u01f0":"J\u030c","\u01f2":"\u01f1","\u0345":"\u0399","\u0390":"\u0399\u0308\u0301","\u03b0":"\u03a5\u0308\u0301","\u03c2":"\u03a3","\u03d0":"\u0392","\u03d1":"\u0398","\u03d5":"\u03a6","\u03d6":"\u03a0","\u03f0":"\u039a","\u03f1":"\u03a1","\u03f2":"\u03a3","\u0587":"\u0535\u0552","\u1e96":"H\u0331","\u1e97":"T\u0308","\u1e98":"W\u030a","\u1e99":"Y\u030a","\u1e9a":"A\u02be","\u1e9b":"\u1e60","\u1f50":"\u03a5\u0313","\u1f52":"\u03a5\u0313\u0300",
 		"\u1f54":"\u03a5\u0313\u0301","\u1f56":"\u03a5\u0313\u0342","\u1f80":"\u1f08\u0399","\u1f81":"\u1f09\u0399","\u1f82":"\u1f0a\u0399","\u1f83":"\u1f0b\u0399","\u1f84":"\u1f0c\u0399","\u1f85":"\u1f0d\u0399","\u1f86":"\u1f0e\u0399","\u1f87":"\u1f0f\u0399","\u1f88":"\u1f08\u0399","\u1f89":"\u1f09\u0399","\u1f8a":"\u1f0a\u0399","\u1f8b":"\u1f0b\u0399","\u1f8c":"\u1f0c\u0399","\u1f8d":"\u1f0d\u0399","\u1f8e":"\u1f0e\u0399","\u1f8f":"\u1f0f\u0399","\u1f90":"\u1f28\u0399","\u1f91":"\u1f29\u0399","\u1f92":"\u1f2a\u0399","\u1f93":"\u1f2b\u0399","\u1f94":"\u1f2c\u0399",
 		"\u1f95":"\u1f2d\u0399","\u1f96":"\u1f2e\u0399","\u1f97":"\u1f2f\u0399","\u1f98":"\u1f28\u0399","\u1f99":"\u1f29\u0399","\u1f9a":"\u1f2a\u0399","\u1f9b":"\u1f2b\u0399","\u1f9c":"\u1f2c\u0399","\u1f9d":"\u1f2d\u0399","\u1f9e":"\u1f2e\u0399","\u1f9f":"\u1f2f\u0399","\u1fa0":"\u1f68\u0399","\u1fa1":"\u1f69\u0399","\u1fa2":"\u1f6a\u0399","\u1fa3":"\u1f6b\u0399","\u1fa4":"\u1f6c\u0399","\u1fa5":"\u1f6d\u0399","\u1fa6":"\u1f6e\u0399","\u1fa7":"\u1f6f\u0399","\u1fa8":"\u1f68\u0399","\u1fa9":"\u1f69\u0399","\u1faa":"\u1f6a\u0399","\u1fab":"\u1f6b\u0399","\u1fac":"\u1f6c\u0399",
 		"\u1fad":"\u1f6d\u0399","\u1fae":"\u1f6e\u0399","\u1faf":"\u1f6f\u0399","\u1fb2":"\u1fba\u0399","\u1fb3":"\u0391\u0399","\u1fb4":"\u0386\u0399","\u1fb6":"\u0391\u0342","\u1fb7":"\u0391\u0342\u0399","\u1fbc":"\u0391\u0399","\u1fbe":"\u0399","\u1fc2":"\u1fca\u0399","\u1fc3":"\u0397\u0399","\u1fc4":"\u0389\u0399","\u1fc6":"\u0397\u0342","\u1fc7":"\u0397\u0342\u0399","\u1fcc":"\u0397\u0399","\u1fd2":"\u0399\u0308\u0300","\u1fd3":"\u0399\u0308\u0301","\u1fd6":"\u0399\u0342","\u1fd7":"\u0399\u0308\u0342","\u1fe2":"\u03a5\u0308\u0300","\u1fe3":"\u03a5\u0308\u0301",
 		"\u1fe4":"\u03a1\u0313","\u1fe6":"\u03a5\u0342","\u1fe7":"\u03a5\u0308\u0342","\u1ff2":"\u1ffa\u0399","\u1ff3":"\u03a9\u0399","\u1ff4":"\u038f\u0399","\u1ff6":"\u03a9\u0342","\u1ff7":"\u03a9\u0342\u0399","\u1ffc":"\u03a9\u0399","\ufb00":"FF","\ufb01":"FI","\ufb02":"FL","\ufb03":"FFI","\ufb04":"FFL","\ufb05":"ST","\ufb06":"ST","\ufb13":"\u0544\u0546","\ufb14":"\u0544\u0535","\ufb15":"\u0544\u053b","\ufb16":"\u054e\u0546","\ufb17":"\u0544\u053d"
-	};
-	upperToLower = {
+	});
+	upperToLower = tableFrom({
 		"\u0130":"i","\u01c5":"\u01c6","\u01c8":"\u01c9","\u01cb":"\u01cc","\u01f2":"\u01f3","\u1f88":"\u1f80","\u1f89":"\u1f81","\u1f8a":"\u1f82","\u1f8b":"\u1f83","\u1f8c":"\u1f84","\u1f8d":"\u1f85","\u1f8e":"\u1f86","\u1f8f":"\u1f87","\u1f98":"\u1f90","\u1f99":"\u1f91","\u1f9a":"\u1f92","\u1f9b":"\u1f93","\u1f9c":"\u1f94","\u1f9d":"\u1f95","\u1f9e":"\u1f96","\u1f9f":"\u1f97","\u1fa8":"\u1fa0","\u1fa9":"\u1fa1","\u1faa":"\u1fa2","\u1fab":"\u1fa3","\u1fac":"\u1fa4","\u1fad":"\u1fa5","\u1fae":"\u1fa6","\u1faf":"\u1fa7","\u1fbc":"\u1fb3","\u1fcc":"\u1fc3","\u1ffc":"\u1ff3",
 		"\u2126":"\u03c9","\u212a":"k","\u212b":"\xe5"
-	};
-	var c, BIDIRECTIONAL = {
+	});
+	var c, BIDIRECTIONAL = tableFrom({
 		'A':"a",'B':"b",'C':"c",'D':"d",'E':"e",'F':"f",'G':"g",'H':"h",'I':"i",'J':"j",'K':"k",'L':"l",'M':"m",'N':"n",'O':"o",'P':"p",'Q':"q",'R':"r",'S':"s",'T':"t",'U':"u",'V':"v",'W':"w",'X':"x",'Y':"y",'Z':"z",
 		"\xc0":"\xe0","\xc1":"\xe1","\xc2":"\xe2","\xc3":"\xe3","\xc4":"\xe4","\xc5":"\xe5","\xc6":"\xe6","\xc7":"\xe7","\xc8":"\xe8","\xc9":"\xe9","\xca":"\xea","\xcb":"\xeb","\xcc":"\xec","\xcd":"\xed","\xce":"\xee","\xcf":"\xef","\xd0":"\xf0","\xd1":"\xf1","\xd2":"\xf2","\xd3":"\xf3","\xd4":"\xf4","\xd5":"\xf5","\xd6":"\xf6","\xd8":"\xf8","\xd9":"\xf9","\xda":"\xfa","\xdb":"\xfb","\xdc":"\xfc","\xdd":"\xfd","\xde":"\xfe",
 		"\u0100":"\u0101","\u0102":"\u0103","\u0104":"\u0105","\u0106":"\u0107","\u0108":"\u0109","\u010a":"\u010b","\u010c":"\u010d","\u010e":"\u010f","\u0110":"\u0111","\u0112":"\u0113","\u0114":"\u0115","\u0116":"\u0117","\u0118":"\u0119","\u011a":"\u011b","\u011c":"\u011d","\u011e":"\u011f","\u0120":"\u0121","\u0122":"\u0123","\u0124":"\u0125","\u0126":"\u0127","\u0128":"\u0129","\u012a":"\u012b","\u012c":"\u012d","\u012e":"\u012f","\u0132":"\u0133","\u0134":"\u0135","\u0136":"\u0137","\u0139":"\u013a","\u013b":"\u013c","\u013d":"\u013e","\u013f":"\u0140","\u0141":"\u0142",
@@ -439,7 +447,7 @@ function createCaseTables() {
 		"\u1f6c":"\u1f64","\u1f6d":"\u1f65","\u1f6e":"\u1f66","\u1f6f":"\u1f67","\u1fb8":"\u1fb0","\u1fb9":"\u1fb1","\u1fba":"\u1f70","\u1fbb":"\u1f71","\u1fc8":"\u1f72","\u1fc9":"\u1f73","\u1fca":"\u1f74","\u1fcb":"\u1f75","\u1fd8":"\u1fd0","\u1fd9":"\u1fd1","\u1fda":"\u1f76","\u1fdb":"\u1f77","\u1fe8":"\u1fe0","\u1fe9":"\u1fe1","\u1fea":"\u1f7a","\u1feb":"\u1f7b","\u1fec":"\u1fe5","\u1ff8":"\u1f78","\u1ff9":"\u1f79","\u1ffa":"\u1f7c","\u1ffb":"\u1f7d","\u2160":"\u2170","\u2161":"\u2171","\u2162":"\u2172","\u2163":"\u2173","\u2164":"\u2174","\u2165":"\u2175","\u2166":"\u2176",
 		"\u2167":"\u2177","\u2168":"\u2178","\u2169":"\u2179","\u216a":"\u217a","\u216b":"\u217b","\u216c":"\u217c","\u216d":"\u217d","\u216e":"\u217e","\u216f":"\u217f","\u24b6":"\u24d0","\u24b7":"\u24d1","\u24b8":"\u24d2","\u24b9":"\u24d3","\u24ba":"\u24d4","\u24bb":"\u24d5","\u24bc":"\u24d6","\u24bd":"\u24d7","\u24be":"\u24d8","\u24bf":"\u24d9","\u24c0":"\u24da","\u24c1":"\u24db","\u24c2":"\u24dc","\u24c3":"\u24dd","\u24c4":"\u24de","\u24c5":"\u24df","\u24c6":"\u24e0","\u24c7":"\u24e1","\u24c8":"\u24e2","\u24c9":"\u24e3","\u24ca":"\u24e4","\u24cb":"\u24e5","\u24cc":"\u24e6",
 		"\u24cd":"\u24e7","\u24ce":"\u24e8","\u24cf":"\u24e9","\uff21":"\uff41","\uff22":"\uff42","\uff23":"\uff43","\uff24":"\uff44","\uff25":"\uff45","\uff26":"\uff46","\uff27":"\uff47","\uff28":"\uff48","\uff29":"\uff49","\uff2a":"\uff4a","\uff2b":"\uff4b","\uff2c":"\uff4c","\uff2d":"\uff4d","\uff2e":"\uff4e","\uff2f":"\uff4f","\uff30":"\uff50","\uff31":"\uff51","\uff32":"\uff52","\uff33":"\uff53","\uff34":"\uff54","\uff35":"\uff55","\uff36":"\uff56","\uff37":"\uff57","\uff38":"\uff58","\uff39":"\uff59","\uff3a":"\uff5a"
-	};
+	});
 // end generated: case tables
 	for (c in BIDIRECTIONAL) lowerToUpper[upperToLower[c] = BIDIRECTIONAL[c]] = c
 };
@@ -1088,6 +1096,13 @@ function regExpCanonicalize(s) {
 	return t
 }
 
+var CHAR_CLASS_RULES = tableFrom({
+	'D': [ DECIMAL_CHAR, true ], 'd': [ DECIMAL_CHAR, false ],
+	'S': [ SPACE_CHAR, true ], 's': [ SPACE_CHAR, false ],
+	'W': [ WORD_CHAR, true ], 'w': [ WORD_CHAR, false ],
+	'.': [ NEWLINE_CHAR, true ]
+});
+
 // FIX : all charCodeAt etc need to be stowed away so that we won't destroy regexp if changing global objects. This is true for all the code in here actually.
 function compileRegExp(s, caseInsensitive, multiLine) {
 	var p = 0, functions = '', functionCounter = 0, captureCounter = 0, closureVars = '', maxBackReference = 0;
@@ -1098,13 +1113,6 @@ function compileRegExp(s, caseInsensitive, multiLine) {
 		for (var i = s.length - 1; i >= 0; --i) if ((CC[s[i]] & mask) === 0) return false;
 		return true;
 	}
-
-	var CHAR_CLASS_RULES = {
-		'D': [ DECIMAL_CHAR, true ], 'd': [ DECIMAL_CHAR, false ],
-		'S': [ SPACE_CHAR, true ], 's': [ SPACE_CHAR, false ],
-		'W': [ WORD_CHAR, true ], 'w': [ WORD_CHAR, false ],
-		'.': [ NEWLINE_CHAR, true ]
-	};
 
 	function parseNumber(defaultValue) {
 		var n = defaultValue;
@@ -1734,8 +1742,81 @@ function createErrorConstructor(name, prototype) {
 
 // These are not guaranteed to be 100% compatible
 
-var JSON_ESCAPE_SEQUENCES = { '\\': "\\\\", '"': "\\\"", '\b': "\\b", '\f': "\\f", '\n': "\\n", '\r': "\\r", '\t': "\\t" };
+var JSON_ESCAPE_SEQUENCES = tableFrom({
+	'\\': "\\\\", '"': "\\\"", '\b': "\\b", '\f': "\\f", '\n': "\\n", '\r': "\\r", '\t': "\\t"
+});
 var MAX_JSON_DEPTH = 61;	// well under STANDARD_MAX_NESTED_COMPILE_DEPTH (128), so the eval() this walker feeds cannot reach the compiler limit
+
+function jsonSpace(t, p) {
+	var ch;
+	while ((ch = t[p]) === ' ' || ch === '\t' || ch === '\r' || ch === '\n') ++p;
+	return p;
+}
+function jsonNumber(t, p) {
+	var ch;
+	if (t[p] === '-') ++p;
+	if ((ch = t[p]) === '0') ch = t[++p];
+	else if (ch >= '1' && ch <= '9') do { ch = t[++p]; } while (ch >= '0' && ch <= '9');
+	else return;
+	if (ch === '.') {
+		if ((ch = t[++p]) < '0' || ch > '9') return;
+		while ((ch = t[++p]) >= '0' && ch <= '9') ;
+	}
+	if (ch === 'e' || ch === 'E') {
+		if ((ch = t[++p]) === '-' || ch === '+') ch = t[++p];
+		if (ch < '0' || ch > '9') return;
+		while ((ch = t[++p]) >= '0' && ch <= '9') ;
+	}
+	return p;
+}
+function jsonString(t, p) {
+	var ch;
+	if (t[p] !== '"') return;
+	++p;
+	while ((ch = t[p]) !== '"' && ch >= ' ') {
+		if (ch === '\\') {
+			switch (t[++p]) {
+				default: return;
+				case '"': case '/': case '\\': case 'b': case 'f': case 'n': case 'r': case 't': break;
+				case 'u':
+					for (var i = 4; --i >= 0; )
+						if (!(((ch = t[++p]) >= '0' && ch <= '9')
+								|| (ch >= 'a' && ch <= 'f') || (ch >= 'A' && ch <= 'F'))) return;
+					break;
+			}
+		}
+		++p;
+	}
+	if (ch === '"') return ++p;
+}
+function jsonLiteral(t, p) {
+	if ($match(t, p, "true") || $match(t, p, "null")) return p + 4;
+	else if ($match(t, p, "false")) return p + 5;
+}
+function jsonObject(t, p, depth) {
+	if (depth > MAX_JSON_DEPTH) throw typeError("Structure too deeply nested for JSON conversion");
+	var ch, parser, expectComma = false, open = t[p], close = (open === '[' ? ']' : '}');
+	p = jsonSpace(t, ++p);
+	while ((ch = t[p]) !== close && ch) {
+		if (expectComma) {
+			if (ch !== ',') return;
+			p = jsonSpace(t, ++p);
+		}
+		if (open === '{') {
+			if (!(p = jsonString(t, p)) || t[p = jsonSpace(t, p)] !== ':') return;
+			p = jsonSpace(t, ++p);
+		}
+		if (!(parser = JSON_PARSERS[t[p]]) || !(p = parser(t, p, depth + 1))) return;
+		p = jsonSpace(t, p);
+		expectComma = true;
+	}
+	if (ch === close) return ++p;
+}
+var JSON_PARSERS = tableFrom({
+	'{': jsonObject, '[': jsonObject, '"': jsonString, 't': jsonLiteral, 'f': jsonLiteral, 'n': jsonLiteral
+	, '-': jsonNumber, '0': jsonNumber, '1': jsonNumber, '2': jsonNumber, '3': jsonNumber, '4': jsonNumber
+	, '5': jsonNumber, '6': jsonNumber, '7': jsonNumber, '8': jsonNumber, '9': jsonNumber
+});
 
 // TODO : use StringBuilder?
 defineProperties(JSON, { dontEnum: true }, {
@@ -1743,7 +1824,7 @@ defineProperties(JSON, { dontEnum: true }, {
 		var stack = [ ], replacerFunction = (typeof replacer === "function" ? replacer : null), gap = '', includeProps;
 
 		if ($getInternalProperty(replacer, "class") === "Array") {
-			includeProps = { };
+			includeProps = support.createTable();
 			for (var i = replacer.length; --i >= 0;) includeProps[replacer[i]] = true;
 		}
 
@@ -1819,87 +1900,10 @@ defineProperties(JSON, { dontEnum: true }, {
 	}),
 
 	parse: unconstructable(function parse(text, reviver) {
-		var nest = 0;
-		function space(t, p) {
-			var ch;
-			while ((ch = t[p]) === ' ' || ch === '\t' || ch === '\r' || ch === '\n') ++p;
-			return p;
-		}
-		function number(t, p) {
-			var ch;
-			if (t[p] === '-') ++p;
-			if ((ch = t[p]) === '0') ch = t[++p];
-			else if (ch >= '1' && ch <= '9') do { ch = t[++p]; } while (ch >= '0' && ch <= '9');
-			else return;
-			if (ch === '.') {
-				if ((ch = t[++p]) < '0' || ch > '9') return;
-				while ((ch = t[++p]) >= '0' && ch <= '9') ;
-			}
-			if (ch === 'e' || ch === 'E') {
-				if ((ch = t[++p]) === '-' || ch === '+') ch = t[++p];
-				if (ch < '0' || ch > '9') return;
-				while ((ch = t[++p]) >= '0' && ch <= '9') ;
-			}
-			return p;
-		}
-		function string(t, p) {
-			var ch;
-			if (t[p] !== '"') return;
-			++p;
-			while ((ch = t[p]) !== '"' && ch >= ' ') {
-				if (ch === '\\') {
-					switch (t[++p]) {
-						default: return;
-						case '"': case '/': case '\\': case 'b': case 'f': case 'n': case 'r': case 't': break;
-						case 'u':
-							for (var i = 4; --i >= 0; )
-								if (!(((ch = t[++p]) >= '0' && ch <= '9')
-										|| (ch >= 'a' && ch <= 'f') || (ch >= 'A' && ch <= 'F'))) return;
-							break;
-					}
-				}
-				++p;
-			}
-			if (ch === '"') return ++p;
-		}
-		function literal(t, p) {
-			if ($match(t, p, "true") || $match(t, p, "null")) return p + 4;
-			else if ($match(t, p, "false")) return p + 5;
-		}
-		function object(t, p) {
-			if (nest > MAX_JSON_DEPTH) throw typeError("Structure too deeply nested for JSON conversion");
-			++nest;
-			try {
-				var ch, expectComma = false, open = t[p], close = (open === '[' ? ']' : '}');
-				p = space(t, ++p);
-				while ((ch = t[p]) !== close && ch) {
-					if (expectComma) {
-						if (ch !== ',') return;
-						p = space(t, ++p);
-					}
-					if (open === '{') {
-						if (!(p = string(t, p)) || t[p = space(t, p)] !== ':') return;
-						p = space(t, ++p);
-					}
-					if (!(parser = PARSERS[t[p]]) || !(p = parser(t, p))) return;
-					p = space(t, p);
-					expectComma = true;
-				}
-				if (ch === close) return ++p;
-			}
-			finally {
-				--nest;
-			}
-		}
-		var PARSERS = {
-			'{': object, '[': object, '"': string, 't': literal, 'f': literal, 'n': literal
-			, '-': number, '0': number, '1': number, '2': number, '3': number, '4': number
-			, '5': number, '6': number, '7': number, '8': number, '9': number
-		};
 		text = str(text);
 		var p, parser;
-		if ((parser = PARSERS[text[p = space(text, 0)]]) && (p = parser(text, p))
-				&& space(text, p) === text.length) {
+		if ((parser = JSON_PARSERS[text[p = jsonSpace(text, 0)]]) && (p = parser(text, p, 0))
+				&& jsonSpace(text, p) === text.length) {
 			// A JSON string may hold a raw U+2028 or U+2029, which end a string literal, so escape them and retry.
 			var val;
 			try { val = eval('(' + text + ')') } catch (e) {

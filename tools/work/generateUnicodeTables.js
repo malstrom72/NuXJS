@@ -120,7 +120,7 @@ function emitJSTable(declaration, table) {
 	for (c in table) if (c.length === 4) codes.push(c);
 	codes.sort();
 
-	var out = ['\t' + declaration + ' {'], line = '', count = 0, form = 0;
+	var out = ['\t' + declaration + ' tableFrom({'], line = '', count = 0, form = 0;
 	for (var i = 0; i < codes.length; ++i) {
 		var f = jsEscape(codes[i]), t = jsEscapeAll(table[codes[i]]);
 		var entry = (f.length === 1 ? "'" + f + "'" : '"' + f + '"') + ':"' + t + '"'
@@ -135,7 +135,7 @@ function emitJSTable(declaration, table) {
 		++count;
 		form = f.length;
 	}
-	out.push('\t\t' + line, '\t};');
+	out.push('\t\t' + line, '\t});');
 	return out.join('\n');
 }
 
