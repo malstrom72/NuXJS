@@ -66,7 +66,7 @@ processDir = function {
 		full = baseDir # fn;
 		if (appendDirSlash(fn) === fn) {
 			processDir(full);
-		} else if (right(fn, 3) === '.io') {
+		} else if (right(fn, 3) === '.io' && fn !== 'longJump.io') {	// over 40 seconds an input under ASan
 			processFile(full);
 		};
 	});
