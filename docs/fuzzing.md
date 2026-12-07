@@ -141,12 +141,16 @@ Turn off CRT dialogs in `LLVMFuzzerInitialize`, or a failed assert hangs the wor
 - **The dictionary is generated.** `tools/makeFuzzDict.pika` holds the tokens as readable text and writes
   `tests/fuzz/fuzz.dict`, because an entry with `\x00` after every character is not worth maintaining by hand.
 - **The seeds are generated too, so there is no seeds folder.** `tools/makeCorpus.pika` extracts the input lines of
-  every section of every `tests/**/*.io` file, which is a better seed set than anything hand-made would be.
+  every section of every `tests/**/*.io` file, which is a better seed set than anything hand-made would be. It skips
+  `tests/extremes/longJump.io`, whose sections each compile over 2^23 code words and take over 40 seconds under ASan,
+  past the 10 second timeout.
 - **Scripts.** `tools/buildReplFuzz.sh` and `.cmd` build the target, `tools/fuzzNuXJS.sh` and `.cmd` run it. Pass
   `stdlib` to either to reach the standard library: the default harness never calls `setupStandardLibrary()`, so only
   the lexer, parser, compiler and VM are reachable, and `String`, `Array`, `JSON`, `Math`, `Date` and the
   `Number.prototype` conversions are not. That build costs about 18x per input, 88 exec/s against 5 under MSVC,
-  because every input recompiles and reruns the library, so it is for targeted runs rather than bulk.
+  because every input recompiles and reruns the library, so it is for targeted runs rather than bulk. Its workers also
+  grow past the usual 4 GB RSS limit, to about 6 GB over a 20 hour MSVC ASan campaign while no single input peaks
+  above 1.8 GB, so the stdlib run allows 8 GB and keeps `-malloc_limit_mb` at 4096.
 - **The corpus replay lives inside `NuXJSTest` rather than a separate `main()`.** `buildAndTest` unpacks
   `tests/fuzz/corpus.tar.gz` into `output/fuzzReplay`, writes the file list, and passes it as `NuXJSTest`'s argument,
   which replays every input through the harness's own entry conditions. One binary fewer, and the corpus is exercised

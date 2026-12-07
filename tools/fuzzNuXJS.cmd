@@ -11,7 +11,11 @@ IF "%duration%"=="" SET "duration=600"
 SET "jobs=%~2"
 IF "%jobs%"=="" SET "jobs=8"
 SET "binary=output\NuXJSFuzz.exe"
-IF /I "%~3"=="stdlib" SET "binary=output\NuXJSFuzzStdlib.exe"
+SET "rssLimit=4096"
+IF /I "%~3"=="stdlib" (
+	SET "binary=output\NuXJSFuzzStdlib.exe"
+	SET "rssLimit=8192"
+)
 IF NOT EXIST "%binary%" (
 	ECHO %binary% not built; run tools\buildReplFuzz.cmd %~3 first
 	EXIT /b 1
@@ -37,7 +41,7 @@ IF EXIST output\fuzz\corpus\.DS_Store DEL /Q output\fuzz\corpus\.DS_Store
 REM Run from output\fuzz, because -jobs writes its fuzz-<n>.log files into the working directory.
 PUSHD output\fuzz
 "..\..\%binary%" corpus -jobs=%jobs% -workers=%jobs% -max_total_time=%duration% -timeout=10 ^
-		-rss_limit_mb=4096 -dict=..\..\tests\fuzz\fuzz.dict -artifact_prefix=crashes/ -print_final_stats=1 || GOTO error
+		-rss_limit_mb=%rssLimit% -malloc_limit_mb=4096 -dict=..\..\tests\fuzz\fuzz.dict -artifact_prefix=crashes/ -print_final_stats=1 || GOTO error
 POPD
 EXIT /b 0
 

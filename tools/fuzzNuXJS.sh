@@ -11,8 +11,10 @@ JOBS="${2:-8}"
 WHICH="${3:-}"
 
 binary=output/NuXJSFuzz
+rssLimit=4096
 if [[ "$WHICH" == "stdlib" ]]; then
 	binary=output/NuXJSFuzzStdlib
+	rssLimit=8192
 fi
 if [[ ! -x "$binary" ]]; then
 	echo "$binary not built; run tools/buildReplFuzz.sh ${WHICH} first"
@@ -38,4 +40,4 @@ find output/fuzz/corpus -mindepth 1 -maxdepth 1 \( -type d -o -name '.*' \) -exe
 # Run from output/fuzz, because -jobs writes its fuzz-<n>.log files into the working directory.
 cd output/fuzz
 "../../$binary" corpus -jobs="$JOBS" -workers="$JOBS" -max_total_time="$DURATION" -timeout=10 \
-		-rss_limit_mb=4096 -dict=../../tests/fuzz/fuzz.dict -artifact_prefix=crashes/ -print_final_stats=1
+		-rss_limit_mb="$rssLimit" -malloc_limit_mb=4096 -dict=../../tests/fuzz/fuzz.dict -artifact_prefix=crashes/ -print_final_stats=1
